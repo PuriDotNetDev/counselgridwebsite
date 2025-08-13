@@ -180,6 +180,109 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.style.opacity = '0';
     document.body.style.transform = 'translateY(20px)';
     document.body.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+
+    // Chat interactions: show "coming soon" feedback
+    const demoMessages = document.getElementById('demoChatMessages');
+    const demoInput = document.getElementById('demoChatInput');
+    const sendBtn = document.getElementById('demoSendMessage');
+
+    function showToast(message) {
+        let container = document.querySelector('.toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+        }
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<i class="fas fa-info-circle"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        // Trigger animation
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 250);
+        }, 2500);
+    }
+
+    function appendUserMessage(text) {
+        if (!demoMessages) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'message user-message';
+        wrapper.innerHTML = `
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="sender">You</span>
+                    <span class="time">Just now</span>
+                </div>
+                <p>${text}</p>
+            </div>
+            <div class="message-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+        `;
+        demoMessages.appendChild(wrapper);
+        demoMessages.scrollTop = demoMessages.scrollHeight;
+    }
+
+    function appendAiMessage(text) {
+        if (!demoMessages) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'message ai-message';
+        wrapper.innerHTML = `
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="sender">CounselGrid AI</span>
+                    <span class="time">Just now</span>
+                </div>
+                <p>${text}</p>
+            </div>
+        `;
+        demoMessages.appendChild(wrapper);
+        demoMessages.scrollTop = demoMessages.scrollHeight;
+    }
+
+    function comingSoonFeedback(context) {
+        showToast('This functionality is coming soon.');
+        if (context && typeof context === 'string') {
+            appendAiMessage(`Thanks for your interest in "${context}" — this feature is coming soon.`);
+        } else {
+            appendAiMessage('Thanks for your message — this feature is coming soon.');
+        }
+    }
+
+    if (sendBtn && demoInput) {
+        sendBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const text = demoInput.value.trim();
+            if (!text) {
+                showToast('Please type a message.');
+                return;
+            }
+            appendUserMessage(text);
+            demoInput.value = '';
+            comingSoonFeedback('chat messaging');
+        });
+        demoInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendBtn.click();
+            }
+        });
+    }
+
+    // Delegate clicks for action buttons within chat/sidebar
+    document.addEventListener('click', function(e) {
+        const actionBtn = e.target.closest('.action-btn, .quick-action, .suggestion-btn');
+        if (actionBtn) {
+            e.preventDefault();
+            const label = actionBtn.textContent && actionBtn.textContent.trim();
+            comingSoonFeedback(label);
+        }
+    });
 });
 
 // Add CSS for mobile menu

@@ -9,16 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="animated-bg">
-        <div class="floating-shapes">
-            <div class="shape shape-1"></div>
-            <div class="shape shape-2"></div>
-            <div class="shape shape-3"></div>
-            <div class="shape shape-4"></div>
-            <div class="shape shape-5"></div>
-        </div>
-    </div>
+    
 
     <!-- Navigation -->
     <nav class="navbar">
@@ -34,7 +25,6 @@
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#platform" class="nav-link">Platform</a></li>
                 <li><a href="#ai" class="nav-link">AI Agent</a></li>
-                <li><a href="courtroom.html" class="nav-link" target="_blank">3D Courtroom</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
             <div class="nav-buttons">
@@ -108,46 +98,168 @@
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="ai-interface">
-                    <div class="chat-interface">
-                        <div class="message ai-message">
-                            <div class="message-avatar ai-avatar">
-                                <i class="fas fa-robot"></i>
+                <div class="demo-interface">
+                        <div class="demo-chat">
+                            <div class="chat-header">
+                                <div class="chat-ai-status">
+                                    <div class="ai-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="ai-info">
+                                        <h4>CounselGrid AI</h4>
+                                        <p>Online • Ready to assist</p>
+                                    </div>
+                                </div>
+                                <div class="chat-controls">
+                                    <button class="control-btn">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button class="control-btn">
+                                        <i class="fas fa-cog"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="message-content">
-                                <div class="typing-indicator">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                            <div class="chat-messages" id="demoChatMessages">
+                                <div class="message ai-message">
+                                    <div class="message-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="message-content">
+                                        <div class="message-header">
+                                            <span class="sender">CounselGrid AI</span>
+                                            <span class="time">Just now</span>
+                                        </div>
+                                        <p>Hello! I'm your AI legal assistant, powered by advanced machine learning and connected to our network of expert lawyers. I can help you with:</p>
+                                        <div class="ai-suggestions">
+                                            <button class="suggestion-btn">📄 Document Review</button>
+                                            <button class="suggestion-btn">⚖️ Case Analysis</button>
+                                            <button class="suggestion-btn">👥 Find Expert Lawyer</button>
+                                            <button class="suggestion-btn">🔍 Legal Research</button>
+                                        </div>
+                                        <p>What would you like to know about your legal matter?</p>
+                                    </div>
                                 </div>
-                                <p>Hello! I'm your AI legal assistant, powered by advanced machine learning and connected to our network of expert lawyers. I can help you with:</p>
-                                <div class="ai-suggestions">
-                                    <button class="suggestion-btn">📄 Document Review</button>
-                                    <button class="suggestion-btn">⚖️ Case Analysis</button>
-                                    <button class="suggestion-btn">👥 Find Expert Lawyer</button>
-                                    <button class="suggestion-btn">🔍 Legal Research</button>
+                                <div class="message user-message">
+                                    <div class="message-content">
+                                        <div class="message-header">
+                                            <span class="sender">You</span>
+                                            <span class="time">Just now</span>
+                                        </div>
+                                        <p>I need help with a contract dispute and want to understand my options</p>
+                                    </div>
+                                    <div class="message-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
                                 </div>
-                                <p>What would you like to know about your legal matter?</p>
+                                <div class="message ai-message">
+                                    <div class="message-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="message-content">
+                                        <div class="message-header">
+                                            <span class="sender">CounselGrid AI</span>
+                                            <span class="time">Just now</span>
+                                        </div>
+                                        <p>I understand you're dealing with a contract dispute. Let me analyze your situation and provide you with comprehensive guidance.</p>
+                                        <div class="ai-analysis">
+                                            <div class="analysis-header">
+                                                <i class="fas fa-chart-line"></i>
+                                                <span>AI Analysis</span>
+                                            </div>
+                                            <div class="analysis-content">
+                                                <div class="analysis-item">
+                                                    <span class="item-label">Case Strength:</span>
+                                                    <div class="strength-bar">
+                                                        <div class="strength-fill" style="width: 75%"></div>
+                                                    </div>
+                                                    <span class="item-value">75%</span>
+                                                </div>
+                                                <div class="analysis-item">
+                                                    <span class="item-label">Recommended Action:</span>
+                                                    <span class="item-value">Negotiation</span>
+                                                </div>
+                                                <div class="analysis-item">
+                                                    <span class="item-label">Expert Match:</span>
+                                                    <span class="item-value">Contract Law Specialist</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p>Based on my analysis, you have a strong case. I recommend starting with negotiation, and I can connect you with our contract law specialist. Would you like me to:</p>
+                                        <div class="ai-actions">
+                                            <button class="action-btn primary">📞 Connect with Expert</button>
+                                            <button class="action-btn">📋 Review Contract</button>
+                                            <button class="action-btn">⚖️ Legal Strategy</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <div class="input-wrapper">
+                                    <input type="text" id="demoChatInput" placeholder="Ask me anything about your legal matter..." />
+                                    <div class="input-actions">
+                                        <button class="input-btn">
+                                            <i class="fas fa-paperclip"></i>
+                                        </button>
+                                        <button class="input-btn">
+                                            <i class="fas fa-microphone"></i>
+                                        </button>
+                                        <button class="send-btn" id="demoSendMessage">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="message user-message">
-                            <div class="message-content">
-                                <p>I need help with a complex contract and want to practice in virtual court</p>
-                            </div>
-                            <div class="message-avatar user-avatar">
-                                <i class="fas fa-user"></i>
-                            </div>
-                        </div>
-                        <div class="message ai-message">
-                            <div class="message-avatar ai-avatar">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div class="message-content">
-                                <p>Perfect! I'll connect you with our contract specialist. Let's get started!</p>
-                                <div class="action-buttons">
-                                    <button class="action-btn">📄 Review Contract</button>
+                        <div class="demo-sidebar">
+                            <div class="sidebar-section">
+                                <h4>Quick Actions</h4>
+                                <div class="quick-actions">
+                                    <button class="quick-action">
+                                        <i class="fas fa-file-contract"></i>
+                                        <span>Document Review</span>
+                                    </button>
+                                    <button class="quick-action">
+                                        <i class="fas fa-balance-scale"></i>
+                                        <span>Case Analysis</span>
+                                    </button>
+                                    <button class="quick-action">
+                                        <i class="fas fa-user-tie"></i>
+                                        <span>Find Lawyer</span>
+                                    </button>
+                                    <button class="quick-action">
+                                        <i class="fas fa-search"></i>
+                                        <span>Legal Research</span>
+                                    </button>
                                 </div>
                             </div>
+                            <div class="sidebar-section">
+                                <h4>AI Capabilities</h4>
+                                <div class="ai-capabilities-list">
+                                    <div class="capability-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Contract Analysis</span>
+                                    </div>
+                                    <div class="capability-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Legal Research</span>
+                                    </div>
+                                    <div class="capability-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Case Strategy</span>
+                                    </div>
+                                    <div class="capability-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Document Generation</span>
+                                    </div>
+                                    <div class="capability-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Risk Assessment</span>
+                                    </div>
+                                    <div class="capability-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Expert Matching</span>
+                        </div>
+                    </div>
                         </div>
                     </div>
                 </div>
@@ -484,211 +596,38 @@
         </div>
     </section>
 
-    <!-- Interactive Demo -->
-    <section class="interactive-demo">
-        <div class="container">
-            <div class="demo-header">
-                <h2>Experience the Future of Legal Practice</h2>
-                <p>Try our revolutionary interactive demo and see how AI transforms legal practice in real-time</p>
-                
-            </div>
-            <div class="demo-interface">
-                <div class="demo-chat">
-                    <div class="chat-header">
-                        <div class="chat-ai-status">
-                            <div class="ai-avatar">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div class="ai-info">
-                                <h4>CounselGrid AI</h4>
-                                <p>Online • Ready to assist</p>
-                            </div>
-                        </div>
-                        <div class="chat-controls">
-                            <button class="control-btn">
-                                <i class="fas fa-expand"></i>
-                            </button>
-                            <button class="control-btn">
-                                <i class="fas fa-cog"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chat-messages" id="demoChatMessages">
-                        <div class="message ai-message">
-                            <div class="message-avatar">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div class="message-content">
-                                <div class="message-header">
-                                    <span class="sender">CounselGrid AI</span>
-                                    <span class="time">Just now</span>
-                                </div>
-                                <p>Hello! I'm your AI legal assistant, powered by advanced machine learning and connected to our network of expert lawyers. I can help you with:</p>
-                                <div class="ai-suggestions">
-                                    <button class="suggestion-btn">📄 Document Review</button>
-                                    <button class="suggestion-btn">⚖️ Case Analysis</button>
-                                    <button class="suggestion-btn">👥 Find Expert Lawyer</button>
-                                    <button class="suggestion-btn">🔍 Legal Research</button>
-                                </div>
-                                <p>What would you like to know about your legal matter?</p>
-                            </div>
-                        </div>
-                        <div class="message user-message">
-                            <div class="message-content">
-                                <div class="message-header">
-                                    <span class="sender">You</span>
-                                    <span class="time">Just now</span>
-                                </div>
-                                <p>I need help with a contract dispute and want to understand my options</p>
-                            </div>
-                            <div class="message-avatar">
-                                <i class="fas fa-user"></i>
-                            </div>
-                        </div>
-                        <div class="message ai-message">
-                            <div class="message-avatar">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div class="message-content">
-                                <div class="message-header">
-                                    <span class="sender">CounselGrid AI</span>
-                                    <span class="time">Just now</span>
-                                </div>
-                                <p>I understand you're dealing with a contract dispute. Let me analyze your situation and provide you with comprehensive guidance.</p>
-                                <div class="ai-analysis">
-                                    <div class="analysis-header">
-                                        <i class="fas fa-chart-line"></i>
-                                        <span>AI Analysis</span>
-                                    </div>
-                                    <div class="analysis-content">
-                                        <div class="analysis-item">
-                                            <span class="item-label">Case Strength:</span>
-                                            <div class="strength-bar">
-                                                <div class="strength-fill" style="width: 75%"></div>
-                                            </div>
-                                            <span class="item-value">75%</span>
-                                        </div>
-                                        <div class="analysis-item">
-                                            <span class="item-label">Recommended Action:</span>
-                                            <span class="item-value">Negotiation</span>
-                                        </div>
-                                        <div class="analysis-item">
-                                            <span class="item-label">Expert Match:</span>
-                                            <span class="item-value">Contract Law Specialist</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p>Based on my analysis, you have a strong case. I recommend starting with negotiation, and I can connect you with our contract law specialist. Would you like me to:</p>
-                                <div class="ai-actions">
-                                    <button class="action-btn primary">📞 Connect with Expert</button>
-                                    <button class="action-btn">📋 Review Contract</button>
-                                    <button class="action-btn">⚖️ Legal Strategy</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="chat-input">
-                        <div class="input-wrapper">
-                            <input type="text" id="demoChatInput" placeholder="Ask me anything about your legal matter..." />
-                            <div class="input-actions">
-                                <button class="input-btn">
-                                    <i class="fas fa-paperclip"></i>
-                                </button>
-                                <button class="input-btn">
-                                    <i class="fas fa-microphone"></i>
-                                </button>
-                                <button class="send-btn" id="demoSendMessage">
-                                    <i class="fas fa-paper-plane"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="demo-sidebar">
-                    <div class="sidebar-section">
-                        <h4>Quick Actions</h4>
-                        <div class="quick-actions">
-                            <button class="quick-action">
-                                <i class="fas fa-file-contract"></i>
-                                <span>Document Review</span>
-                            </button>
-                            <button class="quick-action">
-                                <i class="fas fa-balance-scale"></i>
-                                <span>Case Analysis</span>
-                            </button>
-                            <button class="quick-action">
-                                <i class="fas fa-user-tie"></i>
-                                <span>Find Lawyer</span>
-                            </button>
-                            <button class="quick-action">
-                                <i class="fas fa-search"></i>
-                                <span>Legal Research</span>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="sidebar-section">
-                        <h4>AI Capabilities</h4>
-                        <div class="ai-capabilities-list">
-                            <div class="capability-item">
-                                <i class="fas fa-check"></i>
-                                <span>Contract Analysis</span>
-                            </div>
-                            <div class="capability-item">
-                                <i class="fas fa-check"></i>
-                                <span>Legal Research</span>
-                            </div>
-                            <div class="capability-item">
-                                <i class="fas fa-check"></i>
-                                <span>Case Strategy</span>
-                            </div>
-                            <div class="capability-item">
-                                <i class="fas fa-check"></i>
-                                <span>Document Generation</span>
-                            </div>
-                            <div class="capability-item">
-                                <i class="fas fa-check"></i>
-                                <span>Risk Assessment</span>
-                            </div>
-                            <div class="capability-item">
-                                <i class="fas fa-check"></i>
-                                <span>Expert Matching</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Revolutionize Your Legal Practice?</h2>
-                <p>Join thousands of legal professionals who are already using CounselGrid to transform their practice</p>
-                <div class="cta-buttons">
-                    <button class="btn-primary btn-large">
-                        <span>Start Your Free Trial</span>
-                        <i class="fas fa-rocket"></i>
-                    </button>
-                    <button class="btn-outline btn-large">
-                        <span>Schedule Demo</span>
-                        <i class="fas fa-calendar"></i>
-                    </button>
+            <div class="cta-card">
+                <div class="cta-copy">
+                    <h2 class="cta-title">Ready to revolutionize your legal practice?</h2>
+                    <p class="cta-subtitle">Join thousands of legal professionals transforming their workflows with CounselGrid.</p>
+                    <div class="cta-actions">
+                        <button class="btn-primary">
+                            <span>Start your free trial</span>
+                            <i class="fas fa-rocket"></i>
+                        </button>
+                        <button class="btn-outline">
+                            <span>Schedule a demo</span>
+                            <i class="fas fa-calendar"></i>
+                        </button>
+                    </div>
+                    <div class="cta-badges">
+                        <span class="badge"><i class="fas fa-check"></i> 14-day free trial</span>
+                        <span class="badge"><i class="fas fa-check"></i> No credit card required</span>
+                        <span class="badge"><i class="fas fa-check"></i> Full platform access</span>
+                    </div>
                 </div>
-                <div class="cta-features">
-                    <div class="feature">
-                        <i class="fas fa-check"></i>
-                        <span>14-day free trial</span>
-                    </div>
-                    <div class="feature">
-                        <i class="fas fa-check"></i>
-                        <span>No credit card required</span>
-                    </div>
-                    <div class="feature">
-                        <i class="fas fa-check"></i>
-                        <span>Full platform access</span>
+                <div class="cta-side">
+                    <div class="cta-highlight">
+                        <div class="highlight-icon"><i class="fas fa-balance-scale"></i></div>
+                        <div class="highlight-text">
+                            <strong>AI + Human Expertise</strong>
+                            <span>Analysis, drafting, strategy — all in one place</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -719,8 +658,8 @@
                     <ul>
                         <li><a href="#ai">AI Legal Agent</a></li>
                         <li><a href="#platform">Education Hub</a></li>
-                        <li><a href="courtroom.html" target="_blank">Virtual Courtroom</a></li>
                         <li><a href="#platform">Financial Legal</a></li>
+                        <li><a href="#platform">Virtual Law Firms</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
