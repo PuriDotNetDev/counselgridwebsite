@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CounselGrid 3D Courtroom - AI-Powered Trial Simulation</title>
+    <link rel="stylesheet" href="courtroom-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 3D Courtroom Environment -->
+    <div class="courtroom-container">
+        <!-- Courtroom Background -->
+        <div class="courtroom-bg">
+            <div class="wood-panels"></div>
+            <div class="judicial-seal"></div>
+            <div class="lighting-effects"></div>
+        </div>
+
+        <!-- Navigation Header -->
+        <header class="courtroom-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Platform</span>
+                </button>
+                <div class="session-info">
+                    <h2>AI-Powered Trial Simulation</h2>
+                    <p>Human-guided AI agents conducting realistic legal proceedings</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="session-status">
+                    <div class="status-indicator active"></div>
+                    <span>Session Active</span>
+                </div>
+                <button class="help-btn">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Courtroom Layout -->
+        <div class="courtroom-main">
+            <!-- Judge's Bench -->
+            <div class="judge-section">
+                <div class="judge-avatar">
+                    <div class="avatar-frame">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="status-badge ai">AI Judge</div>
+                </div>
+                <div class="judge-info">
+                    <h3>Honorable AI Judge</h3>
+                    <p>Presiding with human oversight</p>
+                    <button class="control-btn" onclick="toggleJudgeInstructions()">
+                        <i class="fas fa-comments"></i>
+                        <span>Human Instructions</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Courtroom Floor -->
+            <div class="courtroom-floor">
+                <!-- Plaintiff's Side -->
+                <div class="counsel-section">
+                    <div class="counsel-avatar">
+                        <div class="avatar-frame">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="status-badge ai">AI Counsel</div>
+                    </div>
+                    <div class="counsel-info">
+                        <h4>AI Plaintiff Counsel</h4>
+                        <button class="control-btn small" onclick="togglePlaintiffInstructions()">
+                            <i class="fas fa-edit"></i>
+                            <span>Instructions</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Defendant's Side -->
+                <div class="counsel-section">
+                    <div class="counsel-avatar">
+                        <div class="avatar-frame">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="status-badge ai">AI Counsel</div>
+                    </div>
+                    <div class="counsel-info">
+                        <h4>AI Defense Counsel</h4>
+                        <button class="control-btn small" onclick="toggleDefenseInstructions()">
+                            <i class="fas fa-edit"></i>
+                            <span>Instructions</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Witness Stand -->
+                <div class="witness-section">
+                    <div class="witness-avatar">
+                        <div class="avatar-frame">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="status-badge ai">AI Witness</div>
+                    </div>
+                    <div class="witness-info">
+                        <h4>AI Expert Witness</h4>
+                        <button class="control-btn small" onclick="toggleWitnessInstructions()">
+                            <i class="fas fa-edit"></i>
+                            <span>Instructions</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jury Box -->
+            <div class="jury-section">
+                <div class="jury-header">
+                    <h4>AI Jury Panel</h4>
+                    <button class="control-btn small" onclick="toggleJuryInstructions()">
+                        <i class="fas fa-users"></i>
+                        <span>Human Guidance</span>
+                    </button>
+                </div>
+                <div class="jury-members">
+                    <div class="jury-member" data-member="1">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-status">AI</div>
+                    </div>
+                    <div class="jury-member" data-member="2">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-status">AI</div>
+                    </div>
+                    <div class="jury-member" data-member="3">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-status">AI</div>
+                    </div>
+                    <div class="jury-member" data-member="4">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-status">AI</div>
+                    </div>
+                    <div class="jury-member" data-member="5">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-status">AI</div>
+                    </div>
+                    <div class="jury-member" data-member="6">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-status">AI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Human Guidance Panel -->
+        <div class="human-guidance-panel" id="humanGuidancePanel">
+            <div class="panel-header">
+                <h3><i class="fas fa-user-cog"></i> Human Guidance Center</h3>
+                <p>Provide additional instructions to AI agents</p>
+                <button class="close-btn" onclick="closeGuidancePanel()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="guidance-content">
+                <div class="guidance-section">
+                    <h4>Current Agent: <span id="currentAgent">Judge</span></h4>
+                    <div class="instruction-area">
+                        <textarea id="humanInstructions" placeholder="Enter additional instructions for the AI agent..."></textarea>
+                        <div class="instruction-actions">
+                            <button class="btn-primary" onclick="sendInstructions()">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Instructions
+                            </button>
+                            <button class="btn-secondary" onclick="clearInstructions()">
+                                <i class="fas fa-eraser"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="guidance-history">
+                    <h4>Instruction History</h4>
+                    <div class="history-list" id="instructionHistory">
+                        <!-- Instruction history will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidence Panel -->
+        <div class="evidence-panel">
+            <div class="evidence-header">
+                <h4><i class="fas fa-folder-open"></i> Evidence & Documents</h4>
+                <button class="add-evidence-btn" onclick="addEvidence()">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="evidence-list" id="evidenceList">
+                <div class="evidence-item">
+                    <div class="evidence-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="evidence-info">
+                        <h5>Contract Document</h5>
+                        <p>Plaintiff Exhibit A</p>
+                    </div>
+                    <div class="evidence-actions">
+                        <button class="evidence-btn" onclick="presentEvidence('contract')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="evidence-item">
+                    <div class="evidence-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="evidence-info">
+                        <h5>Financial Records</h5>
+                        <p>Defense Exhibit B</p>
+                    </div>
+                    <div class="evidence-actions">
+                        <button class="evidence-btn" onclick="presentEvidence('financial')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Transcript -->
+        <div class="transcript-panel">
+            <div class="transcript-header">
+                <h4><i class="fas fa-microphone"></i> Live Transcript</h4>
+                <div class="transcript-controls">
+                    <button class="transcript-btn" onclick="toggleTranscript()">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="transcript-btn" onclick="exportTranscript()">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="transcript-content" id="transcriptContent">
+                <div class="transcript-entry">
+                    <span class="speaker">Judge:</span>
+                    <span class="message">Court is now in session. AI agents are ready to proceed with human guidance available.</span>
+                    <span class="timestamp">09:00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trial Control Panel -->
+        <div class="trial-controls">
+            <div class="control-group">
+                <button class="trial-btn primary" onclick="startTrial()">
+                    <i class="fas fa-play"></i>
+                    <span>Start Trial</span>
+                </button>
+                <button class="trial-btn secondary" onclick="pauseTrial()">
+                    <i class="fas fa-pause"></i>
+                    <span>Pause</span>
+                </button>
+                <button class="trial-btn warning" onclick="resetTrial()">
+                    <i class="fas fa-redo"></i>
+                    <span>Reset</span>
+                </button>
+            </div>
+            <div class="trial-status">
+                <div class="status-item">
+                    <span class="status-label">Phase:</span>
+                    <span class="status-value" id="trialPhase">Pre-Trial</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Duration:</span>
+                    <span class="status-value" id="trialDuration">00:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="courtroom-script.js"></script>
+</body>
+</html> 
